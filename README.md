@@ -1,6 +1,6 @@
 # Judite
 
-Assistente pessoal no WhatsApp, integrada ao Claude, ao Gmail e ao Google Agenda, para ajudar na organização do dia a dia. Eficiente, cobradora e com um humor sarcástico na medida.
+Assistente pessoal no WhatsApp, integrada ao Claude, ao Gmail e ao Google Agenda, para ajudar na organização do dia a dia. Se ela não resolver o seu problema de procastinação, desiste!
 
 A Judite é uma instalação configurada do [OpenClaw](https://docs.openclaw.ai) rodando num PC próprio. Este repositório guarda a configuração, a personalidade, as skills próprias e a documentação. **Ele não guarda segredos.**
 
