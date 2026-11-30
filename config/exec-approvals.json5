@@ -1,0 +1,31 @@
+// Política de aprovação de comandos da Judite.
+// Aplique com: openclaw approvals set --file config/exec-approvals.json5
+//
+// Regra: só LEITURA do Gmail e da Agenda roda sem perguntar.
+// Enviar e-mail, criar rascunho, criar/alterar/excluir evento ou qualquer outro
+// comando gera um pedido de aprovação no seu WhatsApp. Sem resposta, é negado.
+{
+  version: 1,
+  defaults: {
+    security: "deny",
+    ask: "on-miss",
+    askFallback: "deny",
+    autoAllowSkills: false,
+  },
+  agents: {
+    main: {
+      security: "allowlist",
+      ask: "on-miss",
+      askFallback: "deny",
+      // Importante: false, senão o binário do gog inteiro seria liberado,
+      // inclusive "gog gmail send".
+      autoAllowSkills: false,
+      allowlist: [
+        {
+          pattern: "gog",
+          argPattern: "^(gmail (search|messages search)|calendar (events|colors))( |$)",
+        },
+      ],
+    },
+  },
+}

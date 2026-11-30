@@ -1,0 +1,66 @@
+// Configuração da Judite para o OpenClaw (testado contra a documentação da 2026.11.12).
+// Copie para ~/.openclaw/openclaw.json. Os segredos vêm de ~/.openclaw/.env via ${VAR}.
+{
+  gateway: {
+    // Só acessível do próprio PC. Para acessar de fora, use Tailscale ou túnel SSH.
+    bind: "loopback",
+    auth: { token: "${OPENCLAW_GATEWAY_TOKEN}" },
+  },
+
+  agents: {
+    defaults: {
+      workspace: "~/.openclaw/workspace",
+      userTimezone: "America/Sao_Paulo",
+      model: { primary: "anthropic/claude-sonnet-5-5" },
+      // Os arquivos do workspace vêm deste repositório (scripts/instalar-workspace.sh).
+      skipBootstrap: true,
+    },
+  },
+
+  channels: {
+    whatsapp: {
+      // Número dedicado para a Judite; ela só responde ao seu número pessoal.
+      dmPolicy: "allowlist",
+      allowFrom: ["${JUDITE_OWNER_NUMBER}"],
+      // Sem grupos.
+      groupPolicy: "disabled",
+    },
+  },
+
+  tools: {
+    // Perfil enxuto: arquivos do workspace, exec (para o gog), memória e automações.
+    profile: "coding",
+    // Nada de navegador, tela ou web: menos superfície para prompt injection.
+    deny: ["group:ui", "group:web", "sessions_spawn"],
+    exec: {
+      // Comandos fora da allowlist pedem aprovação (ver config/exec-approvals.json5).
+      mode: "ask",
+    },
+  },
+
+  // Pedidos de aprovação chegam no seu WhatsApp; você aprova com 👍 ou nega com 👎.
+  approvals: {
+    exec: {
+      enabled: true,
+      mode: "targets",
+      targets: [{ channel: "whatsapp", to: "${JUDITE_OWNER_NUMBER}" }],
+    },
+    plugin: {
+      enabled: true,
+      mode: "targets",
+      targets: [{ channel: "whatsapp", to: "${JUDITE_OWNER_NUMBER}" }],
+    },
+  },
+
+  skills: {
+    // Das skills que vêm no pacote, só a gog (Gmail + Agenda).
+    // As skills próprias da Judite ficam em workspace/skills/ e são versionadas aqui.
+    // Nunca instale skills do ClawHub.
+    allowBundled: ["gog"],
+    entries: {
+      gog: {
+        env: { GOG_KEYRING_PASSWORD: "${GOG_KEYRING_PASSWORD}" },
+      },
+    },
+  },
+}

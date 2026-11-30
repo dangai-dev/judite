@@ -1,0 +1,7 @@
+# Segredos e estado local nunca vão para o repositório
+.env
+*.env.local
+client_secret*.json
+credentials/
+*.sqlite
+memory/
